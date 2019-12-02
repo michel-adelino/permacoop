@@ -23,7 +23,7 @@ export class CreateTaskAction {
   ) {}
 
   @Post()
-  @ApiOperation({title: 'Create a new task'})
+  @ApiOperation({title: 'Create new task'})
   public async index(@Body() command: CreateTaskCommand): Promise<TaskView> {
     try {
       return await this.commandBus.execute(command);
