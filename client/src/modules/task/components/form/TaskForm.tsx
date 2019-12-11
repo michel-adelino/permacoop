@@ -11,7 +11,7 @@ interface IProps {
   loading: boolean;
 }
 
-export const TaskForm: React.FC<InjectedFormProps<Task, IProps> & IProps> = ({
+const TaskForm: React.FC<InjectedFormProps<Task, IProps> & IProps> = ({
   handleSubmit,
   loading
 }) => {
