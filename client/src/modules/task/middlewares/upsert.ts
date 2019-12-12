@@ -1,16 +1,16 @@
 import {Dispatch} from 'redux';
 import {loading, errors, success} from '../../core/actions/upsert';
 import {errorNormalizer} from '../../../normalizer/errors';
-import {Task} from '../models/Task';
 import {saveTask} from '../repositories/task';
+import {TaskFormData} from '../components/form/TaskForm';
 
-export const upsertTask = (payload: Task) => async (
+export const upsertTask = (payload: TaskFormData, id?: string) => async (
   dispatch: Dispatch
 ): Promise<void> => {
   dispatch(loading(true));
 
   try {
-    dispatch(success(await saveTask(payload)));
+    dispatch(success(await saveTask(payload, id)));
   } catch (e) {
     dispatch(errors(errorNormalizer(e)));
   } finally {

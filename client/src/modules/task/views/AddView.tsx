@@ -7,7 +7,7 @@ import {useTranslation} from 'react-i18next';
 import {AppState} from '../../../store/reducers';
 import Breadcrumb from '../../core/components/Breadcrumb';
 import {BreadcrumbItem} from '../../core/models/BreadcrumbItem';
-import TaskForm from '../components/form/TaskForm';
+import TaskForm, {TaskFormData} from '../components/form/TaskForm';
 import {Task} from '../models/Task';
 import {reset} from '../../core/actions/upsert';
 import {upsertTask} from '../middlewares/upsert';
@@ -17,13 +17,13 @@ import {CoreUpsertState, ICoreUpsertResetAction} from '../../core/types/upsert';
 interface IProps {
   upsert: CoreUpsertState<Task>;
   reset(): ICoreUpsertResetAction;
-  upsertTask(payload: Task): void;
+  upsertTask(payload: TaskFormData): void;
 }
 
 const AddView: React.FC<IProps> = ({upsertTask, reset, upsert}) => {
   const {t} = useTranslation();
 
-  const handleSubmit = (payload: Task) => {
+  const handleSubmit = (payload: TaskFormData) => {
     upsertTask(payload);
   };
 
@@ -31,7 +31,7 @@ const AddView: React.FC<IProps> = ({upsertTask, reset, upsert}) => {
     return () => {
       reset();
     };
-  });
+  }, [reset]);
 
   if (upsert.payload) {
     return <Redirect to={'/tasks'} />;
