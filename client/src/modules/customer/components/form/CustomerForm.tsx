@@ -5,16 +5,17 @@ import {useTranslation} from 'react-i18next';
 import TextInput from '../../../core/components/form/TextInput';
 import {SubmitButton} from '../../../core/components/form/SubmitButton';
 import {validate} from './validator/customer';
-import {Customer} from '../../models/Customer';
 
 interface IProps {
   loading: boolean;
 }
 
-const CustomerForm: React.FC<InjectedFormProps<Customer, IProps> & IProps> = ({
-  handleSubmit,
-  loading
-}) => {
+export interface CustomerFormData {
+  name: string;
+}
+
+const CustomerForm: React.FC<InjectedFormProps<CustomerFormData, IProps> &
+  IProps> = ({handleSubmit, loading}) => {
   const {t} = useTranslation();
 
   return (
@@ -33,6 +34,7 @@ const CustomerForm: React.FC<InjectedFormProps<Customer, IProps> & IProps> = ({
   );
 };
 
-export default reduxForm<Customer, IProps>({form: 'customer', validate})(
-  CustomerForm
-);
+export default reduxForm<CustomerFormData, IProps>({
+  form: 'customer',
+  validate
+})(CustomerForm);

@@ -17,7 +17,7 @@ import {CoreUpsertState, ICoreUpsertResetAction} from '../../core/types/upsert';
 interface IProps {
   upsert: CoreUpsertState<Task>;
   reset(): ICoreUpsertResetAction;
-  upsertTask(payload: TaskFormData): void;
+  upsertTask(payload: TaskFormData, id?: string): void;
 }
 
 const AddView: React.FC<IProps> = ({upsertTask, reset, upsert}) => {
