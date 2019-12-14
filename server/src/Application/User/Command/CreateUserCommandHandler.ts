@@ -4,7 +4,7 @@ import {CreateUserCommand} from './CreateUserCommand';
 import {IUserRepository} from 'src/Domain/User/Repository/IUserRepository';
 import {IEncryptionAdapter} from 'src/Application/Adapter/IEncryptionAdapter';
 import {User} from 'src/Domain/User/User.entity';
-import {CanRegisterSpecification} from 'src/Domain/User/Specification/CanRegisterSpecification';
+import {IsEmailAlreadyExist} from 'src/Domain/User/Specification/IsEmailAlreadyExist';
 import {EmailAlreadyExistException} from 'src/Domain/User/Exception/EmailAlreadyExistException';
 import {UserView} from '../View/UserView';
 
@@ -15,14 +15,14 @@ export class CreateUserCommandHandler {
     private readonly userRepository: IUserRepository,
     @Inject('IEncryptionAdapter')
     private readonly encryptionAdapter: IEncryptionAdapter,
-    private readonly canRegisterSpecification: CanRegisterSpecification
+    private readonly isEmailAlreadyExist: IsEmailAlreadyExist
   ) {}
 
   public async execute(command: CreateUserCommand): Promise<UserView> {
     const {firstName, lastName, password} = command;
     const email = command.email.toLowerCase();
 
-    if (false === (await this.canRegisterSpecification.isSatisfiedBy(email))) {
+    if (true === (await this.isEmailAlreadyExist.isSatisfiedBy(email))) {
       throw new EmailAlreadyExistException();
     }
 
