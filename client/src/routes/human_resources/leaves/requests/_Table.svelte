@@ -1,7 +1,6 @@
 <script>
   import { format } from 'date-fns';
   import { _ } from 'svelte-i18n';
-  import { fr } from 'date-fns/locale';
   import SeeLink from '../../../../components/links/SeeLink.svelte';
   import RedBadge from '../../../../components/badges/RedBadge.svelte';
   import OrangeBadge from '../../../../components/badges/OrangeBadge.svelte';
@@ -9,7 +8,7 @@
   import GrayBadge from '../../../../components/badges/GrayBadge.svelte';
 
   const formatDate = (date) => {
-    return format(new Date(date), 'dd/MM/yyyy', { locale: fr });
+    return format(new Date(date), 'dd/MM/yyyy');
   };
 
   export let items;

@@ -27,7 +27,7 @@ export class GetLeaveRequestsAction {
     @Query() pagination: PaginationDTO
   ): Promise<Pagination<LeaveRequestView>> {
     return await this.queryBus.execute(
-      new GetLeaveRequestsQuery(Number(pagination.page))
+      new GetLeaveRequestsQuery(pagination.page)
     );
   }
 }
