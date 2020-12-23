@@ -37,10 +37,14 @@ describe('CreateMealTicketRemovalCommandHandler', () => {
         deepEqual(new Date('2020-04-29'))
       )
     ).thenResolve(false);
-    when(mealTicketRemoval.getId()).thenReturn('7c35d37c-b0e3-480d-bf6c-3dc1e094886f');
+    when(mealTicketRemoval.getId()).thenReturn(
+      '7c35d37c-b0e3-480d-bf6c-3dc1e094886f'
+    );
     when(
       mealTicketRemovalRepository.save(
-        deepEqual(new MealTicketRemoval('2020-04-29', 'dejeuner offert', instance(user)))
+        deepEqual(
+          new MealTicketRemoval('2020-04-29', 'dejeuner offert', instance(user))
+        )
       )
     ).thenResolve(instance(mealTicketRemoval));
 
@@ -56,7 +60,9 @@ describe('CreateMealTicketRemovalCommandHandler', () => {
     ).once();
     verify(
       mealTicketRemovalRepository.save(
-        deepEqual(new MealTicketRemoval('2020-04-29', 'dejeuner offert', instance(user)))
+        deepEqual(
+          new MealTicketRemoval('2020-04-29', 'dejeuner offert', instance(user))
+        )
       )
     ).once();
   });
@@ -73,7 +79,9 @@ describe('CreateMealTicketRemovalCommandHandler', () => {
       await handler.execute(command);
     } catch (e) {
       expect(e).toBeInstanceOf(MealTicketRemovalAlreadyExistException);
-      expect(e.message).toBe('human_resources.meal_ticket.meal_ticket_removal.errors.already_exist');
+      expect(e.message).toBe(
+        'human_resources.meal_ticket.meal_ticket_removal.errors.already_exist'
+      );
       verify(
         isMealTicketRemovalAlreadyExist.isSatisfiedBy(
           instance(user),
